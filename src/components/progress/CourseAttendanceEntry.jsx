@@ -159,6 +159,11 @@ export default function CourseAttendanceEntry() {
                       <span className={`font-bold text-xs ${course.IsMandatory ? 'text-destructive' : 'text-muted-foreground'}`}>
                         {course.IsMandatory ? 'Mandatory' : 'Optional'}
                       </span>
+                      {course.Requires && (
+                        <span className="text-muted-foreground font-normal" style={{ fontSize: '0.65rem' }}>
+                          requires {course.Requires}
+                        </span>
+                      )}
                     </div>
                   </th>
                 ))}
