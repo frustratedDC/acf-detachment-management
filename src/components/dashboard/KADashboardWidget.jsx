@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Dumbbell, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import EarningGuideDialog from '@/components/dashboard/EarningGuideDialog';
+import { isReadyForAdvancement, STAR_ORDER } from '@/lib/progressUtils';
 
 /** SVG ring showing progress of currentPoints toward a target */
 function ProgressRing({ points, target, size = 88 }) {
@@ -43,12 +44,38 @@ export default function KADashboardWidget({ personnel }) {
     enabled: !!pnum,
   });
 
+  const { data: syllabus = [] } = useQuery({
+    queryKey: ['ka-syllabus-master'],
+    queryFn: () => base44.entities.SyllabusMaster.list(),
+    enabled: !!pnum,
+  });
+
+  const { data: approvedHistory = [] } = useQuery({
+    queryKey: ['ka-approved-history', pnum],
+    queryFn: () => base44.entities.TrainingHistory.filter({ CadetPNumber: pnum, Status: 'Approved' }),
+    enabled: !!pnum,
+  });
+
   // Current level — only entries on/after PromotionDate
   const currentLevelPoints = allEntries
     .filter(e => !promotionDate || (e.Date && e.Date >= promotionDate))
     .reduce((s, e) => s + (e.Points || 0), 0);
 
-  const target = KA_TARGETS[starLevel] || 100;
+  // Keeping Active runs alongside the syllabus: once the lessons for the current
+  // star level are complete, the card advances to the next level's target.
+  const approvedCodes = new Set(approvedHistory.map(h => h.LessonCode));
+  let kaLevel = starLevel;
+  const levelIndex = STAR_ORDER.indexOf(starLevel);
+  if (
+    syllabus.length &&
+    levelIndex >= 0 &&
+    levelIndex < STAR_ORDER.length - 1 &&
+    isReadyForAdvancement(starLevel, syllabus, approvedCodes, personnel)
+  ) {
+    kaLevel = STAR_ORDER[levelIndex + 1];
+  }
+
+  const target = KA_TARGETS[kaLevel] || 100;
 
   if (isLoading) return null;
 
@@ -85,7 +112,7 @@ export default function KADashboardWidget({ personnel }) {
           <div className="flex-1 space-y-2.5">
             <div>
               <p className="text-xs font-semibold text-foreground">
-                {starLevel} Progress
+                {kaLevel} Progress
               </p>
               <p className="text-xs text-muted-foreground">
                 {currentLevelPoints} / {target} pts
@@ -104,7 +131,7 @@ export default function KADashboardWidget({ personnel }) {
             <p className="text-xs text-muted-foreground">
               {currentLevelPoints >= target
                 ? 'Target met — well done.'
-                : `Need ${target - currentLevelPoints} more pts to reach the ${starLevel} target.`}
+                : `Need ${target - currentLevelPoints} more pts to reach the ${kaLevel} target.`}
             </p>
           </div>
         </div>

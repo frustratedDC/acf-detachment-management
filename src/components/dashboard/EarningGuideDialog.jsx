@@ -11,6 +11,15 @@ const KA_ITEMS = [
   { label: 'Scored for you', text: 'An instructor records and scores your session — points then show in your logbook.' },
 ];
 
+const KA_OUTSIDE_ITEMS = [
+  { label: 'School & club sport', text: 'Team training, fixtures and PE activities.' },
+  { label: 'Running', text: 'parkrun or any organised run.' },
+  { label: 'Gym & classes', text: 'Weights, circuits, spin, martial arts or dance sessions.' },
+  { label: 'Swimming & cycling', text: 'Pool sessions, open-water swims or bike rides.' },
+  { label: 'Outdoor activity', text: 'Hill walking, orienteering, climbing or DofE expeditions.' },
+  { label: 'Get it recorded', text: 'Ask an instructor to log the activity as a KA session so it is scored and added to your logbook.' },
+];
+
 const CE_ITEMS = [
   { label: 'Log your hours', text: 'Add an activity, its date and the hours you gave from My Logbook.' },
   { label: 'Approval', text: 'Hours only count once an adult instructor has approved them.' },
@@ -36,14 +45,30 @@ export default function EarningGuideDialog({ type = 'KA' }) {
             {isKA ? 'How to earn Keeping Active points' : 'How to earn Community Engagement hours'}
           </DialogTitle>
         </DialogHeader>
-        <ul className="space-y-3">
-          {items.map(item => (
-            <li key={item.label} className="text-sm">
-              <span className="font-semibold text-foreground">{item.label}</span>
-              <span className="text-muted-foreground"> — {item.text}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="space-y-3 max-h-[60vh] overflow-y-auto">
+          <ul className="space-y-3">
+            {items.map(item => (
+              <li key={item.label} className="text-sm">
+                <span className="font-semibold text-foreground">{item.label}</span>
+                <span className="text-muted-foreground"> — {item.text}</span>
+              </li>
+            ))}
+          </ul>
+
+          {isKA && (
+            <>
+              <p className="text-sm font-semibold text-foreground pt-2 border-t">Earning outside cadets</p>
+              <ul className="space-y-3">
+                {KA_OUTSIDE_ITEMS.map(item => (
+                  <li key={item.label} className="text-sm">
+                    <span className="font-semibold text-foreground">{item.label}</span>
+                    <span className="text-muted-foreground"> — {item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
       </DialogContent>
     </Dialog>
   );
