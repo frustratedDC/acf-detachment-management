@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FileCheck, Send, Search, Users, Pencil, AlertTriangle, UserX, EyeOff, Eye, ClipboardList, Repeat } from 'lucide-react';
 import { ACCESS_LEVELS } from '@/lib/accessLevels';
+import { runPromotionChecks } from '@/lib/progressUtils';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import QuickAssignModal from '@/components/attendance/QuickAssignModal';
@@ -146,6 +147,17 @@ export default function LessonAttendance() {
   // Reassignment targets — the other star levels scheduled tonight, for L4+ to move a cadet into.
   const reassignTargets = [...scheduledStarLevels].filter(sl => sl !== 'Admin');
 
+  // Auto-promote any cadet who has now completed every requirement at their star level
+  async function promoteAndNotify(pnums) {
+    const cadets = allPersonnel.filter(p => pnums.includes(p.PNumber));
+    const changed = await runPromotionChecks(cadets);
+    changed.forEach(({ cadet, result }) => {
+      if (result.newStarLevel) toast.success(`🎖 ${cadet.Surname} promoted to ${result.newStarLevel}!`);
+      if (result.newAccessLevel) toast.success(`⭐ ${cadet.Surname} is now a Cadet Instructor`);
+    });
+    if (changed.length) queryClient.invalidateQueries({ queryKey: ['all-personnel'] });
+  }
+
   const submitMutation = useMutation({
     mutationFn: async () => {
       const isAutoApproved = (me?.AccessLevel ?? 0) >= ACCESS_LEVELS.DET_2IC;
@@ -157,12 +169,16 @@ export default function LessonAttendance() {
         InstructorPNumber: me.PNumber,
       }));
       await base44.entities.ProgressLedger.bulkCreate(records);
+      return records;
     },
-    onSuccess: () => {
+    onSuccess: async (records) => {
       toast.success('Attendance submitted');
       setSelectedByLesson(prev => ({ ...prev, [activeLesson.id]: [] }));
       queryClient.invalidateQueries({ queryKey: ['progress'] });
       queryClient.invalidateQueries({ queryKey: ['progress-for-night'] });
+      if ((me?.AccessLevel ?? 0) >= ACCESS_LEVELS.DET_2IC) {
+        await promoteAndNotify(records.map(r => r.CadetPNumber));
+      }
     },
   });
 
@@ -178,13 +194,17 @@ export default function LessonAttendance() {
         ActivityNotes: notes,
       }));
       await base44.entities.ProgressLedger.bulkCreate(records);
+      return records;
     },
-    onSuccess: () => {
+    onSuccess: async (records) => {
       toast.success('Cadets assigned');
       setSelectedUnassigned([]);
       setQuickAssignOpen(false);
       queryClient.invalidateQueries({ queryKey: ['progress'] });
       queryClient.invalidateQueries({ queryKey: ['progress-for-night'] });
+      if ((me?.AccessLevel ?? 0) >= ACCESS_LEVELS.DET_2IC) {
+        await promoteAndNotify(records.map(r => r.CadetPNumber));
+      }
     },
   });
 

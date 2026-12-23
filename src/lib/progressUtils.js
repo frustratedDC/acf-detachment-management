@@ -223,3 +223,26 @@ export async function checkAndPromoteCadet(cadetPNumber, currentStarLevel, sylla
     earnedQual,
   };
 }
+
+/**
+ * Runs the promotion check for a batch of cadets after lessons are approved,
+ * loading the syllabus and approved progress once. Returns [{ cadet, result }]
+ * for the cadets whose star level or access level changed.
+ */
+export async function runPromotionChecks(cadets) {
+  if (!cadets?.length) return [];
+
+  const [syllabus, allProgress] = await Promise.all([
+    base44.entities.SyllabusMaster.list(),
+    base44.entities.ProgressLedger.filter({ Status: 'Approved' }),
+  ]);
+
+  const changed = [];
+  for (const cadet of cadets) {
+    const result = await checkAndPromoteCadet(
+      cadet.PNumber, cadet.CurrentStarLevel, syllabus, allProgress
+    );
+    if (result) changed.push({ cadet, result });
+  }
+  return changed;
+}

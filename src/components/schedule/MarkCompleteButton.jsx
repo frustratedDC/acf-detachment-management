@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { CheckCircle2, Loader2, Users, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
 import { ACCESS_LEVELS } from '@/lib/accessLevels';
+import { runPromotionChecks } from '@/lib/progressUtils';
 
 /**
  * Mark Night Complete — Det 2IC+ only.
@@ -98,13 +99,24 @@ export default function MarkCompleteButton({ date, scheduleEntries, accessLevel 
       if (records.length > 0) {
         await base44.entities.ProgressLedger.bulkCreate(records);
       }
+      return records;
     },
-    onSuccess: () => {
+    onSuccess: async (records) => {
       toast.success(`Night marked complete — ${totalRecords} progress records created`);
       queryClient.invalidateQueries({ queryKey: ['progress'] });
       queryClient.invalidateQueries({ queryKey: ['all-progress'] });
       queryClient.invalidateQueries({ queryKey: ['progress-batch-check', date] });
       setOpen(false);
+
+      // Auto-promote cadets who have now completed every requirement at their star level
+      const pnums = [...new Set(records.map(r => r.CadetPNumber))];
+      const cadets = allPersonnel.filter(p => pnums.includes(p.PNumber));
+      const changed = await runPromotionChecks(cadets);
+      changed.forEach(({ cadet, result }) => {
+        if (result.newStarLevel) toast.success(`🎖 ${cadet.Surname} promoted to ${result.newStarLevel}!`);
+        if (result.newAccessLevel) toast.success(`⭐ ${cadet.Surname} is now a Cadet Instructor`);
+      });
+      if (changed.length) queryClient.invalidateQueries({ queryKey: ['all-personnel'] });
     },
     onError: (err) => toast.error(`Failed: ${err.message}`),
   });
