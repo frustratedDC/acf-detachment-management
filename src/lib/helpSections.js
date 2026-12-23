@@ -34,7 +34,7 @@ export const HELP_SECTIONS = [
       { heading: 'Star levels & courses', text: 'Progression runs Basic → 1 Star → 2 Star → 3 Star → 4 Star. All mandatory lessons for your level must be approved to advance. JCIC is mandatory at 3 Star and must be complete before moving to 4 Star; SCIC is optional at 4 Star. The Master Cadet Course awards Master Cadet.' },
       { heading: 'Cadet Instructor', text: 'Holding JCIC or SCIC gives you the Cadet Instructor role, which unlocks Cadet Instructor access and the instructor tools that come with it.' },
       { heading: 'Community Engagement & Keeping Active', text: 'CE hours and KA sessions count towards your assessments. Cadets below 2 Star need an instructor to grant access — request it from My Progress.' },
-      { heading: 'Requests & reports', text: 'Me → Course Requests asks for a place on a course. Me → Uniform Requests submits a uniform or exchange request — sign in first so your PNumber, name and measurements prefill. Me → Issues Log reports a problem and tracks the response.' },
+      { heading: 'Requests', text: 'Me → Course Requests asks for a place on a course. Me → Uniform Requests submits a uniform or exchange request — sign in first so your PNumber, name and measurements prefill.' },
     ],
   },
   {
@@ -46,9 +46,9 @@ export const HELP_SECTIONS = [
     headerColor: 'text-slate-800',
     content: [
       { heading: 'L0 – General', text: 'Command Hub, Notices, Monthly Calendar, My Progress, My Logbook, My Awards, Forms & Resources, Help & Wiki.' },
-      { heading: 'L1 – Cadet NCO', text: 'L0 + My Availability, My Qualifications, My Governance, DC/2IC Task List and CE / KA Session Entry.' },
-      { heading: 'L2 – Cadet Instructor', text: 'L1 + Parade Nominal Roll, Training Plan (view), Cadet WHTs, Cadet Logbooks, Uniform / Course Requests and Issues Log.' },
-      { heading: 'L3 – Det Instructor', text: 'L2 + Lesson Nominal Roll, Progress Matrix, Promotion Readiness, Syllabus, Export PDF, Conflict Monitor, CFAV Qualifications and CFAV Availability.' },
+      { heading: 'L1 – Cadet NCO', text: 'L0 + My Availability, Parade Nominal Roll, Training Plan (view) and CE / KA Session Entry.' },
+      { heading: 'L2 – Cadet Instructor', text: 'L1 + My Qualifications, My Governance, DC/2IC Task List, Uniform Requests and Course Requests.' },
+      { heading: 'L3 – Det Instructor', text: 'L2 + Cadet WHTs, Cadet Logbooks, Issues Log, Lesson Nominal Roll, Progress Matrix, Promotion Readiness, Syllabus, Export PDF, Conflict Monitor, CFAV Qualifications and CFAV Availability.' },
       { heading: 'L4 – Det 2IC', text: 'L3 + Cadet Profiles, New Joiners, Training Manager, Bulk Progress Entry, Ad-Hoc Syllabus, AI Plan Generator, Duty Roster, Instructor Performance, NAAFI Management and Awards management.' },
       { heading: 'L5 – Det Commander', text: 'L4 + the DC Command section, Analytics, Monthly Reports, Discipline / SG Log, Engagement Log and personnel management.' },
       { heading: 'L6 – System Admin', text: 'L5 + Global Settings, Logic Dashboard, System Audit Log and Project Board.' },
@@ -64,7 +64,7 @@ export const HELP_SECTIONS = [
     content: [
       { heading: 'Status indicators', text: 'Green = valid and current. Amber = expiring within 30 days. Red = expired or not on record. A WHT is required before any range activity.' },
       { heading: 'Standard WHT cycle', text: 'Weapon Handling Tests expire 6 months after the test date. Each record holds the weapon type (e.g. L98A2, L85A2), test date, expiry date and assessor PNumber.' },
-      { heading: 'Seeing your own status', text: 'Me → My Qualifications shows your own WHT records and expiry dates. Staff record tests from Cadets → Cadet WHTs.' },
+      { heading: 'Seeing your own status', text: 'My Progress shows your WHT status. L2+ can open Me → My Qualifications for the full record and expiry date. Staff record tests from Cadets → Cadet WHTs.' },
       { heading: 'Dashboard alert', text: 'The Command Hub flags any WHTs expired or expiring within 30 days — click the alert to jump to the WHT page.' },
     ],
   },
