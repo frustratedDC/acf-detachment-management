@@ -12,7 +12,8 @@ import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
-import { ClipboardCheck, Search, Save, Zap, EyeOff, Eye, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { ClipboardCheck, Search, Save, Zap, EyeOff, Eye, AlertTriangle, CheckCircle2, GraduationCap } from 'lucide-react';
+import CourseAttendanceEntry from '@/components/progress/CourseAttendanceEntry';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { ACCESS_LEVELS, isCadet } from '@/lib/accessLevels';
@@ -366,6 +367,13 @@ export default function BulkProgressEntry() {
             >
               <Zap className="w-3.5 h-3.5 mr-1" />Bulk Award
             </Button>
+            <Button
+              size="sm"
+              variant={mode === 'courses' ? 'default' : 'outline'}
+              onClick={() => setMode('courses')}
+            >
+              <GraduationCap className="w-3.5 h-3.5 mr-1" />Courses
+            </Button>
           </div>
         }
       />
@@ -428,6 +436,9 @@ export default function BulkProgressEntry() {
           </CardContent>
         </Card>
       )}
+
+      {/* ── COURSE ATTENDANCE MODE ─────────────────────────────────── */}
+      {mode === 'courses' && <CourseAttendanceEntry />}
 
       {/* ── MATRIX MODE FILTERS ────────────────────────────────────── */}
       {mode === 'matrix' && (

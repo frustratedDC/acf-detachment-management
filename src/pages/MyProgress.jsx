@@ -7,8 +7,9 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
   TrendingUp, Shield, Clock, Activity, ChevronDown, ChevronRight,
-  AlertTriangle, Star, CheckCircle2, Lock
+  AlertTriangle, Star, CheckCircle2, Lock, GraduationCap
 } from 'lucide-react';
+import { coursesForLevel, hasCompletedCourse } from '@/lib/starCourses';
 import { format } from 'date-fns';
 import { useState } from 'react';
 import {
@@ -414,6 +415,32 @@ export default function MyProgress() {
                           </div>
                         );
                       })}
+
+                      {/* Star-level courses (no lessons) */}
+                      {coursesForLevel(sl).length > 0 && (
+                        <div className="border rounded-lg overflow-hidden">
+                          <div className="px-3 py-2 bg-muted/20 text-sm font-medium flex items-center gap-2">
+                            <GraduationCap className="w-3.5 h-3.5" /> Courses
+                          </div>
+                          <div className="p-2 space-y-1">
+                            {coursesForLevel(sl).map(course => {
+                              const done = hasCompletedCourse(personnel, course.Code);
+                              return (
+                                <div key={course.Code} className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm ${done ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'}`}>
+                                  <span className="font-mono text-xs text-muted-foreground w-20 shrink-0">{course.Code}</span>
+                                  <span className="flex-1 truncate">{course.Name}</span>
+                                  <Badge variant="outline" className={`text-xs shrink-0 ${course.IsMandatory ? 'border-destructive/40 text-destructive' : 'border-muted-foreground/40 text-muted-foreground'}`}>
+                                    {course.IsMandatory ? 'Mandatory' : 'Optional'}
+                                  </Badge>
+                                  <span className={`text-xs shrink-0 ${done ? 'text-emerald-700 font-medium' : 'text-red-600'}`}>
+                                    {done ? '✓ Attended' : 'Not attended'}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, ChevronRight, AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { sortLessons } from '@/lib/lessonSort';
+import { coursesForLevel, hasCompletedCourse } from '@/lib/starCourses';
 import _ from 'lodash';
 
 const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
@@ -59,7 +60,13 @@ export default function RequirementsByStar({ syllabus, progress, cadets, isLoadi
             return { lesson, outstanding, total: starCadets.length };
           });
 
-          const totalOutstanding = lessonStatus.reduce((s, l) => s + l.outstanding, 0);
+          const courseStatus = coursesForLevel(star).map(course => ({
+            course,
+            outstanding: starCadets.filter(c => !hasCompletedCourse(c, course.Code)).length,
+          }));
+
+          const totalOutstanding = lessonStatus.reduce((s, l) => s + l.outstanding, 0)
+            + courseStatus.filter(c => c.course.IsMandatory).reduce((s, c) => s + c.outstanding, 0);
           const fullyCovered = lessonStatus.filter(l => l.outstanding === 0).length;
 
           return (
@@ -114,6 +121,31 @@ export default function RequirementsByStar({ syllabus, progress, cadets, isLoadi
                           </Button>
                         </Link>
                       )}
+                    </div>
+                  ))}
+
+                  {courseStatus.map(({ course, outstanding }) => (
+                    <div
+                      key={course.Code}
+                      className={`flex items-center gap-2 p-2 rounded-lg ${outstanding === 0 ? 'bg-chart-2/5' : 'bg-accent/5'}`}
+                    >
+                      <code className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded shrink-0">{course.Code}</code>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm truncate">{course.Name}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {course.IsMandatory ? 'Mandatory course' : 'Optional course'}
+                        </p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        {outstanding === 0 ? (
+                          <CheckCircle2 className="w-4 h-4 text-chart-2" />
+                        ) : (
+                          <>
+                            <p className="text-xs font-semibold text-accent-foreground">{outstanding}/{starCadets.length}</p>
+                            <p className="text-xs text-muted-foreground">remaining</p>
+                          </>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>

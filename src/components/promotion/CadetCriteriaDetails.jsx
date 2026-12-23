@@ -4,6 +4,7 @@ import { CheckCircle2, Circle } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { base44 } from '@/api/base44Client';
 import { RANK_REQUIREMENTS } from '@/lib/rankUtils';
+import { coursesForLevel, hasCompletedCourse } from '@/lib/starCourses';
 
 export default function CadetCriteriaDetails({ cadet, syllabus, approvedCodes, nextRank, timeInRankMonths, attendancePct, disciplineClean, disciplineCount }) {
   const queryClient = useQueryClient();
@@ -15,6 +16,7 @@ export default function CadetCriteriaDetails({ cadet, syllabus, approvedCodes, n
   const fieldcraftLessons = reqs?.extraStarLevel
     ? syllabus.filter(l => l.StarLevel === reqs.extraStarLevel && l.SubjectName?.toLowerCase().includes(reqs.extraSubject.toLowerCase()))
     : [];
+  const levelCourses = reqs?.requiredStarLevel ? coursesForLevel(reqs.requiredStarLevel) : [];
   const starLevelMet = levelLessons.length === 0 || levelLessons.every(l => approvedCodes.has(l.LessonCode));
   const fieldcraftMet = fieldcraftLessons.length === 0 || fieldcraftLessons.every(l => approvedCodes.has(l.LessonCode));
 
@@ -37,6 +39,13 @@ export default function CadetCriteriaDetails({ cadet, syllabus, approvedCodes, n
           <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Criteria for {nextRank}</p>
           {reqs.requiredStarLevel && <Row done={starLevelMet} label={`${reqs.requiredStarLevel} completed`} />}
           {reqs.extraStarLevel && <Row done={fieldcraftMet} label={`${reqs.extraStarLevel} Fieldcraft completed`} />}
+          {levelCourses.map(course => (
+            <Row
+              key={course.Code}
+              done={hasCompletedCourse(cadet, course.Code)}
+              label={`${course.Code} course attended${course.IsMandatory ? ' (mandatory)' : ' (optional)'}`}
+            />
+          ))}
           {reqs.timeInRankMonths != null && (
             <Row done={timeInRankMonths >= reqs.timeInRankMonths} label={`Time in current rank ≥ ${reqs.timeInRankMonths} months (currently ${timeInRankMonths})`} />
           )}
