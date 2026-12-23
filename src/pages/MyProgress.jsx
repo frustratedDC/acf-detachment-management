@@ -136,8 +136,8 @@ export default function MyProgress() {
   const currentStarLevel = personnel?.CurrentStarLevel;
   const readyForAdvancement = useMemo(() => {
     if (!currentStarLevel || !syllabus.length) return false;
-    return isReadyForAdvancement(currentStarLevel, syllabus, approvedCodes);
-  }, [currentStarLevel, syllabus, approvedCodes]);
+    return isReadyForAdvancement(currentStarLevel, syllabus, approvedCodes, personnel);
+  }, [currentStarLevel, syllabus, approvedCodes, personnel]);
 
   const [expandedLevels, setExpandedLevels] = useState({});
   const [expandedSubjects, setExpandedSubjects] = useState({});

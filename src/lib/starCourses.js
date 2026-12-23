@@ -6,8 +6,7 @@
  */
 export const STAR_LEVEL_COURSES = {
   '3 Star': [
-    // Attended during 3 Star, but not a gate on promotion into 3 Star
-    { Code: 'JCIC', Name: 'Junior Cadet Instructor Course', IsMandatory: false },
+    { Code: 'JCIC', Name: 'Junior Cadet Instructor Course', IsMandatory: true },
   ],
   '4 Star': [
     { Code: 'SCIC', Name: 'Senior Cadet Instructor Course', IsMandatory: false, Requires: 'JCIC' },
@@ -28,6 +27,16 @@ export function hasCompletedCourse(cadet, code) {
 /** Holding either of these courses makes a cadet a Cadet Instructor (AccessLevel 2) */
 export const INSTRUCTOR_COURSE_CODES = ['JCIC', 'SCIC'];
 export const INSTRUCTOR_ACCESS_LEVEL = 2;
+
+/**
+ * Mandatory courses for a star level the cadet has not yet attended.
+ * A cadet cannot be promoted out of a level until these are held (e.g. JCIC to leave 3 Star).
+ */
+export function missingMandatoryCourses(cadet, starLevel) {
+  return coursesForLevel(starLevel)
+    .filter(c => c.IsMandatory && !hasCompletedCourse(cadet, c.Code))
+    .map(c => c.Code);
+}
 
 export function holdsInstructorCourse(cadet) {
   return (cadet?.CompletedCourses || []).some(code => INSTRUCTOR_COURSE_CODES.includes(code));

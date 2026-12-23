@@ -9,6 +9,7 @@
  * Assessment code detector: ends with -A followed by digits e.g. SAA-1-A01
  */
 import { base44 } from '@/api/base44Client';
+import { missingMandatoryCourses } from '@/lib/starCourses';
 
 export const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 // Star levels that are cadet-progression levels (Adult excluded)
@@ -71,7 +72,10 @@ export function subjectCompletionStatus(subjectName, lessons, approvedCodes, pen
  * Determines if a cadet is "Ready for Advancement" to the next star level.
  * All subjects at the current star level must satisfy their completion logic.
  */
-export function isReadyForAdvancement(starLevel, syllabus, approvedCodes) {
+export function isReadyForAdvancement(starLevel, syllabus, approvedCodes, cadet = null) {
+  // Mandatory courses for the level being left (e.g. JCIC at 3 Star) must be held first
+  if (cadet && missingMandatoryCourses(cadet, starLevel).length > 0) return false;
+
   const levelLessons = syllabus.filter(l => l.StarLevel === starLevel);
   if (!levelLessons.length) return false;
 
@@ -179,7 +183,11 @@ export async function checkAndPromoteCadet(cadetPNumber, currentStarLevel, sylla
     }
   }
 
-  const ready = isReadyForAdvancement(currentStarLevel, syllabus, approvedCodes);
+  const records = await base44.entities.PersonnelManager.filter({ PNumber: cadetPNumber });
+  if (records.length === 0) return null;
+
+  const rec = records[0];
+  const ready = isReadyForAdvancement(currentStarLevel, syllabus, approvedCodes, rec);
 
   // Check for JCIC/SCIC qualification grants
   let earnedQual = null;
@@ -203,10 +211,6 @@ export async function checkAndPromoteCadet(cadetPNumber, currentStarLevel, sylla
 
   if (!newStarLevel && !earnedQual) return null;
 
-  const records = await base44.entities.PersonnelManager.filter({ PNumber: cadetPNumber });
-  if (records.length === 0) return null;
-
-  const rec = records[0];
   const updates = {};
 
   if (newStarLevel && rec.CurrentStarLevel === currentStarLevel) {

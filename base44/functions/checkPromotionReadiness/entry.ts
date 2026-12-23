@@ -3,6 +3,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
 const SAA_SUBJECT = 'Skill at Arms';
 const CE_MANDATORY_GATES = { '1 Star': 4, '2 Star': 8 };
+// Courses that must be held before leaving a star level (JCIC is required at 3 Star)
+const MANDATORY_COURSES = { '3 Star': ['JCIC'] };
 
 function isAssessment(code) {
   return !!code?.match(/-A\d+$/);
@@ -30,7 +32,10 @@ function isReadyForAdvancement(starLevel, syllabus, approvedCodes) {
     if (!subjects[l.SubjectName]) subjects[l.SubjectName] = [];
     subjects[l.SubjectName].push(l);
   });
-  return Object.entries(subjects).every(([name, lessons]) => isSubjectComplete(name, lessons, approvedCodes));
+  // Optional-only subjects never block advancement
+  const required = Object.entries(subjects).filter(([, lessons]) => lessons.some(l => l.IsMandatory));
+  if (!required.length) return false;
+  return required.every(([name, lessons]) => isSubjectComplete(name, lessons, approvedCodes));
 }
 
 Deno.serve(async (req) => {
@@ -53,6 +58,13 @@ Deno.serve(async (req) => {
       return Response.json({ ready: false, reason: 'No further star level to advance to' });
     }
     const newStarLevel = STAR_ORDER[currentIdx + 1];
+
+    // Mandatory course gate (JCIC before leaving 3 Star)
+    const completedCourses = cadet.CompletedCourses || [];
+    const missingCourses = (MANDATORY_COURSES[currentStarLevel] || []).filter(c => !completedCourses.includes(c));
+    if (missingCourses.length > 0) {
+      return Response.json({ ready: false, reason: `Mandatory course not completed: ${missingCourses.join(', ')}` });
+    }
 
     // CE hours gate
     const ceGateHours = CE_MANDATORY_GATES[currentStarLevel];
