@@ -11,7 +11,7 @@ import {
   AlertCircle, Shirt, HeartHandshake, FileText, BookMarked,
   Star, Layers, UserCheck, Swords, Eye, ClipboardPen, UserCog,
   UsersRound, BadgeCheck, MapPin, Cog, Plus, Crosshair as CrosshairIcon, ShoppingBag, UserPlus,
-  Award as AwardIcon
+  Award as AwardIcon, Upload
 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { cn } from '@/lib/utils';
@@ -110,6 +110,7 @@ const NAV_GROUPS = [
       { path: '/training-manager',     label: 'Training Manager',     icon: Brain,          level: 4 },
       { path: '/community-engagement', label: 'CE / KA Session Entry',icon: Dumbbell,       level: 1 },
       { path: '/bulk-progress',        label: 'Bulk Progress Entry',  icon: ClipboardCheck, level: 4 },
+      { path: '/bulk-engagement',      label: 'Bulk CE / KA Import',  icon: Upload,         level: 5 },
       { path: '/syllabus',             label: 'Syllabus',             icon: BookOpen,       level: 3 },
       { path: '/personal-syllabus',    label: 'Ad-Hoc Syllabus',      icon: BookOpenCheck,  level: 4 },
       { path: '/plan-generator',       label: 'AI Plan Generator',    icon: Wand2,          level: 4 },

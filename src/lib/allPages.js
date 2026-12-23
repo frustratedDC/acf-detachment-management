@@ -30,6 +30,7 @@ export const ALL_PAGES = [
   { path: '/training-manager', label: 'Training Manager' },
   { path: '/community-engagement', label: 'CE / KA Session Entry' },
   { path: '/bulk-progress', label: 'Bulk Progress Entry' },
+  { path: '/bulk-engagement', label: 'Bulk CE / KA Import' },
   { path: '/syllabus', label: 'Syllabus' },
   { path: '/personal-syllabus', label: 'Ad-Hoc Syllabus' },
   { path: '/plan-generator', label: 'AI Plan Generator' },
