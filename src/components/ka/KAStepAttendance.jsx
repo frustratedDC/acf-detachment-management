@@ -3,7 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-const STAR_LEVELS = ["Basic", "1 Star", "2 Star", "3 Star", "4 Star"];
+const STAR_LEVELS = ["Basic", "1 Star", "2 Star", "3 Star", "4 Star", "Master Cadet"];
 
 export default function KAStepAttendance({ personnel, selectedLevels, setSelectedLevels, attendees, setAttendees, onNext }) {
   const cadets = personnel.filter(p => p.Type === "Cadet" && p.PersonnelStatus === "Active");

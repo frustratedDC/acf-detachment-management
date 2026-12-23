@@ -23,7 +23,7 @@ const PALETTE = {
   silver:   [180, 175, 165],
 };
 
-const STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+const STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 
 export default function TrainingPlanExport() {
   const [selectedMonth, setSelectedMonth] = useState(format(new Date(), 'yyyy-MM'));

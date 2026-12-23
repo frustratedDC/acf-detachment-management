@@ -17,7 +17,7 @@ import { toast } from 'sonner';
 import { ACCESS_LEVELS, isAdultInstructor } from '@/lib/accessLevels';
 import { sortLessons } from '@/lib/lessonSort';
 
-const STAR_LEVELS = ['Admin', 'Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+const STAR_LEVELS = ['Admin', 'Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 const STAR_COLORS = {
   'Admin': 'bg-slate-500 text-white',
   'Basic': 'bg-emerald-900 text-white',
@@ -25,6 +25,7 @@ const STAR_COLORS = {
   '2 Star': 'bg-blue-500 text-white',
   '3 Star': 'bg-orange-500 text-white',
   '4 Star': 'bg-red-500 text-white',
+  'Master Cadet': 'bg-indigo-600 text-white',
 };
 
 function generatePlan(trainingNights, lessonsByLevel) {

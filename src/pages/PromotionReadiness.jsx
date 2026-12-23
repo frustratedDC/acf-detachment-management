@@ -178,6 +178,7 @@ export default function PromotionReadiness() {
                 <SelectItem value="2 Star">2 Star</SelectItem>
                 <SelectItem value="3 Star">3 Star</SelectItem>
                 <SelectItem value="4 Star">4 Star</SelectItem>
+                <SelectItem value="Master Cadet">Master Cadet</SelectItem>
               </SelectContent>
             </Select>
             <Button onClick={handleExport} disabled={generating} style={{ background: '#5C0F1E' }}>

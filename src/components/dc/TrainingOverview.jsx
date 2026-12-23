@@ -13,6 +13,7 @@ const STAR_COLORS = {
   '2 Star': 'bg-purple-100 text-purple-700',
   '3 Star': 'bg-orange-100 text-orange-700',
   '4 Star': 'bg-red-100 text-red-700',
+  'Master Cadet': 'bg-indigo-100 text-indigo-700',
   'Admin': 'bg-slate-100 text-slate-700',
 };
 

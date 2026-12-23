@@ -75,7 +75,7 @@ export default function ScheduleEntryForm({ date, onClose, onSaved }) {
   const queryClient = useQueryClient();
   const [formDate, setFormDate] = useState(date);
   const [entries, setEntries] = useState({});
-  const [expandedStars, setExpandedStars] = useState({ 'Admin': false, 'Basic': true, '1 Star': true, '2 Star': true, '3 Star': false, '4 Star': false });
+  const [expandedStars, setExpandedStars] = useState({ 'Admin': false, 'Basic': true, '1 Star': true, '2 Star': true, '3 Star': false, '4 Star': false, 'Master Cadet': false });
   const [dayNotes, setDayNotes] = useState('');
   const [isClosed, setIsClosed] = useState(false);
   const [closureReason, setClosureReason] = useState('');

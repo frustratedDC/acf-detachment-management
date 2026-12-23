@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { TrendingUp } from 'lucide-react';
 import { ACCESS_LEVELS } from '@/lib/accessLevels';
 
-const STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+const STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 
 export default function InstructorPerformance() {
   const { data: allPersonnel = [] } = useQuery({

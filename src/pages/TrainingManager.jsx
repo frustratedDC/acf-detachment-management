@@ -17,7 +17,7 @@ import { toast } from 'sonner';
 import { ACCESS_LEVELS, isCadet } from '@/lib/accessLevels';
 import _ from 'lodash';
 
-const STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+const STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 
 export default function TrainingManager() {
   const queryClient = useQueryClient();

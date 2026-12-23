@@ -140,7 +140,7 @@ export default function Personnel() {
     setOpen(true);
   }
 
-  const STAR_ORDER = { 'Basic': 0, '1 Star': 1, '2 Star': 2, '3 Star': 3, '4 Star': 4, 'Adult': 99 };
+  const STAR_ORDER = { 'Basic': 0, '1 Star': 1, '2 Star': 2, '3 Star': 3, '4 Star': 4, 'Master Cadet': 5, 'Adult': 99 };
 
   // Archived cadets (struck off strength)
   const archivedCadets = personnel.filter(p => p.IsArchived === true);
@@ -271,6 +271,7 @@ export default function Personnel() {
                            <SelectItem value="2 Star">2 Star</SelectItem>
                            <SelectItem value="3 Star">3 Star</SelectItem>
                            <SelectItem value="4 Star">4 Star</SelectItem>
+                           <SelectItem value="Master Cadet">Master Cadet</SelectItem>
                            <SelectItem value="Adult">Adult</SelectItem>
                          </SelectContent>
                        </Select>

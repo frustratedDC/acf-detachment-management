@@ -14,7 +14,7 @@ import ConflictSidebar from './ConflictSidebar';
 import MarkCompleteButton from './MarkCompleteButton';
 import LessonSelector from '@/components/shared/LessonSelector';
 
-const STAR_LEVELS = ['Admin', 'Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+const STAR_LEVELS = ['Admin', 'Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 
 const STAR_COLORS = {
   'Admin':  'bg-slate-50 border-slate-200',
@@ -23,6 +23,7 @@ const STAR_COLORS = {
   '2 Star': 'bg-purple-50 border-purple-200',
   '3 Star': 'bg-orange-50 border-orange-200',
   '4 Star': 'bg-red-50 border-red-200',
+  'Master Cadet': 'bg-indigo-50 border-indigo-200',
 };
 
 const SECTIONS = [

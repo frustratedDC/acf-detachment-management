@@ -10,11 +10,11 @@
  */
 import { base44 } from '@/api/base44Client';
 
-export const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+export const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 // Star levels that are cadet-progression levels (Adult excluded)
-export const CADET_STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+export const CADET_STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 // All star levels available in dropdowns app-wide, including Admin
-export const ALL_STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Admin'];
+export const ALL_STAR_LEVELS = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet', 'Admin'];
 
 // Qualifications that grant Cadet Instructor access (L2)
 const INSTRUCTOR_QUALS = ['JCIC', 'SCIC'];
@@ -188,7 +188,9 @@ export async function checkAndPromoteCadet(cadetPNumber, currentStarLevel, sylla
   if (ready) {
     const currentIdx = STAR_ORDER.indexOf(currentStarLevel);
     if (currentIdx !== -1 && currentIdx < STAR_ORDER.length - 1) {
-      newStarLevel = STAR_ORDER[currentIdx + 1];
+      const nextLevel = STAR_ORDER[currentIdx + 1];
+      // Master Cadet is awarded via the Master Cadet Course, never auto-promoted by syllabus completion
+      if (nextLevel !== 'Master Cadet') newStarLevel = nextLevel;
     }
   }
 

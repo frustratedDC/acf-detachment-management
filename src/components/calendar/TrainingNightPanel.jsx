@@ -24,7 +24,7 @@ export default function TrainingNightPanel({ event, open, onClose }) {
   const personnelMap = {};
   personnel.forEach(p => { personnelMap[p.PNumber] = p; });
 
-  const STAR_LEVELS = ['Basic','1 Star','2 Star','3 Star','4 Star'];
+  const STAR_LEVELS = ['Basic','1 Star','2 Star','3 Star','4 Star','Master Cadet'];
 
   function getInstructor(pnum) {
     const p = personnelMap[pnum];

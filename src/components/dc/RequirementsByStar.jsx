@@ -7,7 +7,7 @@ import { ChevronDown, ChevronRight, AlertCircle, ArrowRight, CheckCircle2 } from
 import { sortLessons } from '@/lib/lessonSort';
 import _ from 'lodash';
 
-const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
 
 export default function RequirementsByStar({ syllabus, progress, cadets, isLoading }) {
   const [expanded, setExpanded] = useState({});

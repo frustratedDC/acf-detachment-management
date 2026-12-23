@@ -124,7 +124,7 @@ export default function Dashboard() {
     queryFn: () => base44.entities.ImportantNotice.filter({ IsActive: true }),
   });
 
-  const STAR_ORDER = ['Admin', 'Basic', '1 Star', '2 Star', '3 Star', '4 Star'];
+  const STAR_ORDER = ['Admin', 'Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet'];
   const sortedTodaySchedule = [...todaySchedule].sort((a, b) => {
     const starDiff = STAR_ORDER.indexOf(a.AssignedStarLevel) - STAR_ORDER.indexOf(b.AssignedStarLevel);
     if (starDiff !== 0) return starDiff;

@@ -14,7 +14,7 @@ import SyllabusEditorDialog from '@/components/syllabus/SyllabusEditorDialog';
 import SyllabusBulkBar from '@/components/syllabus/SyllabusBulkBar';
 import { toast } from 'sonner';
 
-const STAR_ORDER = { 'Basic': 0, '1 Star': 1, '2 Star': 2, '3 Star': 3, '4 Star': 4, 'Adult': 5, 'Admin': 6 };
+const STAR_ORDER = { 'Basic': 0, '1 Star': 1, '2 Star': 2, '3 Star': 3, '4 Star': 4, 'Master Cadet': 5, 'Adult': 6, 'Admin': 7 };
 const TYPE_BADGE = {
   'Physical Assessment': 'bg-orange-500 text-white',
   'Auto-Assessment': 'bg-blue-500 text-white',
@@ -113,6 +113,7 @@ export default function SyllabusMaster() {
                 <SelectItem value="2 Star">2 Star</SelectItem>
                 <SelectItem value="3 Star">3 Star</SelectItem>
                 <SelectItem value="4 Star">4 Star</SelectItem>
+                <SelectItem value="Master Cadet">Master Cadet</SelectItem>
                 <SelectItem value="Adult">Adult</SelectItem>
                 <SelectItem value="Admin">Admin</SelectItem>
               </SelectContent>

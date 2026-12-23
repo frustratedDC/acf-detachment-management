@@ -15,7 +15,7 @@ import { sortLessons } from '@/lib/lessonSort';
 import ProgressMatrixGrid from '@/components/progress/ProgressMatrixGrid';
 import _ from 'lodash';
 
-const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Adult', 'Admin'];
+const STAR_ORDER = ['Basic', '1 Star', '2 Star', '3 Star', '4 Star', 'Master Cadet', 'Adult', 'Admin'];
 
 export default function ProgressMatrix() {
   const [starFilter, setStarFilter] = useState('all');
@@ -87,6 +87,7 @@ export default function ProgressMatrix() {
             <SelectItem value="2 Star">2 Star</SelectItem>
             <SelectItem value="3 Star">3 Star</SelectItem>
             <SelectItem value="4 Star">4 Star</SelectItem>
+            <SelectItem value="Master Cadet">Master Cadet</SelectItem>
             <SelectItem value="Adult">Adult</SelectItem>
             <SelectItem value="Admin">Admin</SelectItem>
           </SelectContent>

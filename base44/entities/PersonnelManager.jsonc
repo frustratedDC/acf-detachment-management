@@ -44,10 +44,11 @@
         "2 Star",
         "3 Star",
         "4 Star",
+        "Master Cadet",
         "Adult",
         "Admin"
       ],
-      "description": "Current star level. 'New Joiner' is a civilian applicant not yet enrolled onto Cadet numbers. 'Adult' is auto-assigned to Adult Instructors and excluded from cadet progression. 'Admin' is for system administrators."
+      "description": "Current star level. 'New Joiner' is a civilian applicant not yet enrolled onto Cadet numbers. 'Master Cadet' is awarded after completing the Master Cadet Course. 'Adult' is auto-assigned to Adult Instructors and excluded from cadet progression. 'Admin' is for system administrators."
     },
     "PromotionDate": {
       "type": "string",
