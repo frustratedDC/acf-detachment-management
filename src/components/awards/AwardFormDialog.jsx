@@ -24,7 +24,7 @@ export default function AwardFormDialog({ award, personnel, open, onOpenChange }
       ? base44.entities.Award.update(award.id, form)
       : base44.entities.Award.create(form),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['awards-all'] });
+      queryClient.invalidateQueries({ queryKey: ['awards'] });
       toast.success(isEdit ? 'Award updated' : 'Award added');
       onOpenChange(false);
     },

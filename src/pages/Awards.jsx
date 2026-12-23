@@ -20,9 +20,14 @@ export default function Awards() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingAward, setEditingAward] = useState(null);
 
+  // Cadets and adult instructors only ever see awards awarded to them;
+  // those who manage awards see the full list.
   const { data: awards = [], isLoading } = useQuery({
-    queryKey: ['awards-all'],
-    queryFn: () => base44.entities.Award.filter({}),
+    queryKey: ['awards', canManage ? 'all' : me?.PNumber],
+    queryFn: () => (canManage
+      ? base44.entities.Award.filter({})
+      : base44.entities.Award.filter({ PNumber: me.PNumber })),
+    enabled: !!me,
   });
 
   const { data: personnel = [] } = useQuery({
@@ -39,7 +44,7 @@ export default function Awards() {
   const deleteMutation = useMutation({
     mutationFn: (id) => base44.entities.Award.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['awards-all'] });
+      queryClient.invalidateQueries({ queryKey: ['awards'] });
       toast.success('Award deleted');
     },
     onError: (err) => toast.error(err.message),
@@ -64,14 +69,14 @@ export default function Awards() {
     <div>
       <PageHeader
         title="Awards"
-        description="Awards achieved by cadets and adult instructors"
+        description={canManage ? 'Awards achieved by cadets and adult instructors' : 'Awards awarded to you'}
         icon={AwardIcon}
         actions={canManage && (
           <Button size="sm" onClick={openAdd}><Plus className="w-4 h-4 mr-1.5" />Add Award</Button>
         )}
       />
 
-      {isLoading ? (
+      {isLoading || !me ? (
         <Card className="animate-pulse"><CardContent className="p-6 h-24" /></Card>
       ) : sortedAwards.length === 0 ? (
         <Card>
