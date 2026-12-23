@@ -15,7 +15,7 @@ export const HELP_SECTIONS = [
     headerColor: 'text-slate-800',
     content: [
       { heading: 'What you need', text: 'Your PNumber (e.g. P12345), your Surname as it appears on your personnel record, and the Security Code — all provided by your Detachment Commander.' },
-      { heading: 'Linking your account', text: 'On first sign-in you are prompted to link your account. Enter your PNumber, Surname and Security Code. Once linked, the app loads your profile, access level and personalised Command Hub.' },
+      { heading: 'Linking your account', text: 'On first sign-in you are prompted to link your account. Enter your PNumber, Surname and Security Code. Once linked, the app loads your profile, access level and personalised Noticeboard.' },
       { heading: 'Wrong email?', text: 'If you signed in with the wrong email, use "Back to Login" on the error screen and sign in with the correct address.' },
       { heading: 'Finding your way around', text: 'Use the sidebar. Cadets work from the "Me" section; adult instructors also see Detachment Management, Training, CFAVs and Detachment sections.' },
     ],
@@ -45,7 +45,7 @@ export const HELP_SECTIONS = [
     color: 'bg-slate-50 border-slate-200',
     headerColor: 'text-slate-800',
     content: [
-      { level: 0, heading: 'L0 – Cadet', text: 'Command Hub, Notices, Monthly Calendar, My Progress, My Logbook, My Awards, Forms & Resources, Help & Wiki.' },
+      { level: 0, heading: 'L0 – Cadet', text: 'Noticeboard, All Notices, Monthly Calendar, My Progress, My Logbook, My Awards, Forms & Resources, Help & Wiki.' },
       { level: 1, heading: 'L1 – Cadet NCO', text: 'L0 + My Availability, Parade Nominal Roll, Training Plan (view) and CE / KA Session Entry.' },
       { level: 2, heading: 'L2 – Cadet Instructor', text: 'L1 + My Qualifications, My Governance, DC/2IC Task List, Uniform Requests and Course Requests.' },
       { level: 3, heading: 'L3 – Det Instructor', text: 'L2 + Cadet WHTs, Cadet Logbooks, Issues Log, Lesson Nominal Roll, Progress Matrix, Promotion Readiness, Syllabus, Export PDF, Conflict Monitor, CFAV Qualifications and CFAV Availability.' },
@@ -65,7 +65,7 @@ export const HELP_SECTIONS = [
       { heading: 'Status indicators', text: 'Green = valid and current. Amber = expiring within 30 days. Red = expired or not on record. A WHT is required before any range activity.' },
       { heading: 'Standard WHT cycle', text: 'Weapon Handling Tests expire 6 months after the test date. Each record holds the weapon type (e.g. L98A2, L85A2), test date, expiry date and assessor PNumber.' },
       { heading: 'Seeing your own status', text: 'My Progress shows your WHT status. L2+ can open Me → My Qualifications for the full record and expiry date. Staff record tests from Cadets → Cadet WHTs.' },
-      { heading: 'Dashboard alert', text: 'The Command Hub flags any WHTs expired or expiring within 30 days — click the alert to jump to the WHT page.' },
+      { heading: 'Dashboard alert', text: 'The Noticeboard flags any WHTs expired or expiring within 30 days — click the alert to jump to the WHT page.' },
     ],
   },
   {

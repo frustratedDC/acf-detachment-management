@@ -1,7 +1,7 @@
 // Master registry of every page/route in the app, used by the Project Board.
 export const ALL_PAGES = [
-  { path: '/', label: 'Command Hub' },
-  { path: '/notices', label: 'Notices' },
+  { path: '/', label: 'Noticeboard' },
+  { path: '/notices', label: 'All Notices' },
   { path: '/calendar', label: 'Monthly Calendar' },
   { path: '/tasks', label: 'DC/2IC Task List' },
   { path: '/my-progress', label: 'My Progress' },

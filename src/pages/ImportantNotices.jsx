@@ -73,7 +73,7 @@ export default function ImportantNotices() {
   return (
     <div>
       <PageHeader
-        title="Important Notices"
+        title="All Notices"
         description="Detachment announcements"
         icon={Megaphone}
         actions={

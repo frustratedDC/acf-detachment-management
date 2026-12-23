@@ -41,8 +41,8 @@ const NAV_GROUPS = [
     label: 'Dashboard',
     icon: LayoutDashboard,
     items: [
-      { path: '/',             label: 'Command Hub',       icon: LayoutDashboard, level: 0 },
-      { path: '/notices',      label: 'Notices',           icon: Megaphone,       level: 0 },
+      { path: '/',             label: 'Noticeboard',       icon: LayoutDashboard, level: 0 },
+      { path: '/notices',      label: 'All Notices',       icon: Megaphone,       level: 0 },
       { path: '/calendar',     label: 'Monthly Calendar',  icon: CalendarDays,    level: 0 },
       { path: '/tasks',        label: 'DC/2IC Task List',  icon: ClipboardList,   level: 2 },
     ],

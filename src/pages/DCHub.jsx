@@ -55,7 +55,7 @@ export default function DCHub() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Command Hub — ${personnel?.Surname || 'DC'}`}
+        title={`Noticeboard — ${personnel?.Surname || 'DC'}`}
         description="Training overview, planning and requirements at a glance"
         icon={Shield}
       />
