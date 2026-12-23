@@ -302,9 +302,9 @@ export default function Dashboard() {
                     <HeartHandshake className="w-4 h-4 text-primary" />
                     Community Engagement
                   </CardTitle>
-                  <Link to="/community-engagement">
+                  <Link to="/my-logbooks?tab=ce">
                     <Button variant="ghost" size="sm" className="h-7 text-xs gap-1">
-                      View <ArrowRight className="w-3 h-3" />
+                      Logbook <ArrowRight className="w-3 h-3" />
                     </Button>
                   </Link>
                 </div>

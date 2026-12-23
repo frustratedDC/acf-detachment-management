@@ -8,7 +8,10 @@ import CEMyLogbook from '@/components/ce/CEMyLogbook';
 
 export default function MyLogbooks() {
   const { personnel: me } = usePersonnel();
-  const [activeTab, setActiveTab] = useState('ka');
+  const [activeTab, setActiveTab] = useState(() => {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    return tab === 'ce' ? 'ce' : 'ka';
+  });
 
   return (
     <div className="space-y-6">

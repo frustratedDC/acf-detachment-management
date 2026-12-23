@@ -62,9 +62,9 @@ export default function KADashboardWidget({ personnel }) {
             <Dumbbell className="w-4 h-4 text-primary" />
             Keeping Active
           </CardTitle>
-          <Link to="/keeping-active">
+          <Link to="/my-logbooks?tab=ka">
             <Button variant="ghost" size="sm" className="h-7 text-xs gap-1">
-              Tracker <ArrowRight className="w-3 h-3" />
+              Logbook <ArrowRight className="w-3 h-3" />
             </Button>
           </Link>
         </div>
@@ -105,7 +105,7 @@ export default function KADashboardWidget({ personnel }) {
                 <p className="text-xs text-muted-foreground">Lifetime Total</p>
                 <p className="text-xl font-bold text-foreground">{lifetimePoints} <span className="text-xs font-normal text-muted-foreground">pts</span></p>
               </div>
-              <Link to="/keeping-active?tab=history">
+              <Link to="/my-logbooks?tab=ka">
                 <Button variant="outline" size="sm" className="h-7 text-xs gap-1">
                   <History className="w-3 h-3" />
                   History
