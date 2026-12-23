@@ -7,6 +7,7 @@ import { Dumbbell, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import EarningGuideDialog from '@/components/dashboard/EarningGuideDialog';
 import { isReadyForAdvancement, STAR_ORDER } from '@/lib/progressUtils';
+import { KA_POINT_BENCHMARKS } from '@/lib/engagementBenchmarks';
 
 /** SVG ring showing progress of currentPoints toward a target */
 function ProgressRing({ points, target, size = 88 }) {
@@ -30,13 +31,9 @@ function ProgressRing({ points, target, size = 88 }) {
   );
 }
 
-// Per-level KA point targets (advisory milestone)
-const KA_TARGETS = { Basic: 50, '1 Star': 75, '2 Star': 100, '3 Star': 150, '4 Star': 200 };
-
 export default function KADashboardWidget({ personnel }) {
   const pnum = personnel?.PNumber;
   const starLevel = personnel?.CurrentStarLevel;
-  const promotionDate = personnel?.PromotionDate || null;
 
   const { data: allEntries = [], isLoading } = useQuery({
     queryKey: ['ka-logbook-mine', pnum],
@@ -56,10 +53,8 @@ export default function KADashboardWidget({ personnel }) {
     enabled: !!pnum,
   });
 
-  // Current level — only entries on/after PromotionDate
-  const currentLevelPoints = allEntries
-    .filter(e => !promotionDate || (e.Date && e.Date >= promotionDate))
-    .reduce((s, e) => s + (e.Points || 0), 0);
+  // The star benchmarks are cumulative, so points are counted from the logbook total
+  const totalPoints = allEntries.reduce((s, e) => s + (e.Points || 0), 0);
 
   // Keeping Active runs alongside the syllabus: once the lessons for the current
   // star level are complete, the card advances to the next level's target.
@@ -75,7 +70,11 @@ export default function KADashboardWidget({ personnel }) {
     kaLevel = STAR_ORDER[levelIndex + 1];
   }
 
-  const target = KA_TARGETS[kaLevel] || 100;
+  // Each benchmark sits at the next star level (Basic → 1 Star, 1 Star → 2 Star …)
+  const nextIndex = STAR_ORDER.indexOf(kaLevel) + 1;
+  const targetLevel = nextIndex > 0 && nextIndex < STAR_ORDER.length ? STAR_ORDER[nextIndex] : null;
+  const benchmarkLevel = KA_POINT_BENCHMARKS[targetLevel] ? targetLevel : kaLevel;
+  const target = KA_POINT_BENCHMARKS[benchmarkLevel] ?? KA_POINT_BENCHMARKS['3 Star'];
 
   if (isLoading) return null;
 
@@ -99,11 +98,11 @@ export default function KADashboardWidget({ personnel }) {
       </CardHeader>
       <CardContent>
         <div className="flex items-center gap-5">
-          {/* Progress ring — current level */}
+          {/* Progress ring — against the current benchmark */}
           <div className="relative shrink-0" style={{ width: 88, height: 88 }}>
-            <ProgressRing points={currentLevelPoints} target={target} size={88} />
+            <ProgressRing points={totalPoints} target={target} size={88} />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-lg font-bold leading-none">{currentLevelPoints}</span>
+              <span className="text-lg font-bold leading-none">{totalPoints}</span>
               <span className="text-[9px] text-muted-foreground leading-tight text-center">pts</span>
             </div>
           </div>
@@ -112,26 +111,26 @@ export default function KADashboardWidget({ personnel }) {
           <div className="flex-1 space-y-2.5">
             <div>
               <p className="text-xs font-semibold text-foreground">
-                {kaLevel} Progress
+                {benchmarkLevel} Benchmark
               </p>
               <p className="text-xs text-muted-foreground">
-                {currentLevelPoints} / {target} pts
-                {currentLevelPoints >= target && (
+                {totalPoints} / {target} pts
+                {totalPoints >= target && (
                   <span className="ml-1.5 text-chart-2 font-semibold">✓ Target Met</span>
                 )}
               </p>
               <div className="w-full bg-muted rounded-full h-1.5 mt-1">
                 <div
-                  className={`rounded-full h-1.5 transition-all ${currentLevelPoints >= target ? 'bg-chart-2' : 'bg-primary'}`}
-                  style={{ width: `${Math.min(100, (currentLevelPoints / target) * 100)}%` }}
+                  className={`rounded-full h-1.5 transition-all ${totalPoints >= target ? 'bg-chart-2' : 'bg-primary'}`}
+                  style={{ width: `${Math.min(100, (totalPoints / target) * 100)}%` }}
                 />
               </div>
             </div>
 
             <p className="text-xs text-muted-foreground">
-              {currentLevelPoints >= target
+              {totalPoints >= target
                 ? 'Target met — well done.'
-                : `Need ${target - currentLevelPoints} more pts to reach the ${kaLevel} target.`}
+                : `Need ${target - totalPoints} more pts to reach the ${benchmarkLevel} benchmark.`}
             </p>
           </div>
         </div>

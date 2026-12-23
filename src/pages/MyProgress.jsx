@@ -22,7 +22,7 @@ import {
   STAR_ORDER,
 } from '@/lib/progressUtils';
 
-const KA_BENCHMARKS = { '1 Star': 12, '2 Star': 16, '3 Star': 31 };
+import { KA_POINT_BENCHMARKS as KA_BENCHMARKS } from '@/lib/engagementBenchmarks';
 
 const SAA_SUBJECT = 'Skill at Arms';
 

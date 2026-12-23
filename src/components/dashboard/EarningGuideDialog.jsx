@@ -9,6 +9,7 @@ const KA_ITEMS = [
   { label: "Night's best", text: '+1 bonus per activity where you post the best result of the night.' },
   { label: 'Personal best', text: '+1 bonus per activity where you beat your own previous best.' },
   { label: 'Scored for you', text: 'An instructor records and scores your session — points then show in your logbook.' },
+  { label: 'Benchmarks', text: '1 Star: 12 pts · 2 Star: 16 pts · 3 Star: 31 pts (total points).' },
 ];
 
 const KA_OUTSIDE_ITEMS = [

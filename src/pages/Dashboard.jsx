@@ -20,6 +20,7 @@ import EarningGuideDialog from '@/components/dashboard/EarningGuideDialog';
 import MyToDoWidget from '@/components/dashboard/MyToDoWidget';
 import SetupCommandCenter from '@/components/onboarding/SetupCommandCenter';
 import { useOnboardingStatus } from '@/lib/useOnboarding';
+import { CE_HOUR_BENCHMARKS } from '@/lib/engagementBenchmarks';
 import DCHub from '@/pages/DCHub';
 
 const PRIORITY_COLORS = {
@@ -318,8 +319,7 @@ export default function Dashboard() {
                   <span className="text-3xl font-bold">{myCETotalHours.toFixed(1)}h</span>
                   <span className="text-xs text-muted-foreground">approved hours</span>
                 </div>
-                {['1 Star', '2 Star'].map(sl => {
-                  const req = sl === '1 Star' ? 4 : 8;
+                {Object.entries(CE_HOUR_BENCHMARKS).map(([sl, req]) => {
                   const met = myCETotalHours >= req;
                   return (
                     <div key={sl} className="mb-2">
