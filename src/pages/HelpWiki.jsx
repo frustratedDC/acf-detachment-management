@@ -15,6 +15,10 @@ export default function HelpWiki() {
   const term = search.trim().toLowerCase();
   const filtered = HELP_SECTIONS
     .filter(section => hasAccess(accessLevel, section.minLevel ?? 0))
+    .map(section => ({
+      ...section,
+      content: section.content.filter(item => item.level == null || hasAccess(accessLevel, item.level)),
+    }))
     .filter(section => !term
       || section.title.toLowerCase().includes(term)
       || section.content.some(c => c.heading.toLowerCase().includes(term) || c.text.toLowerCase().includes(term))
