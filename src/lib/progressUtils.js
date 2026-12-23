@@ -81,7 +81,14 @@ export function isReadyForAdvancement(starLevel, syllabus, approvedCodes) {
     subjects[l.SubjectName].push(l);
   });
 
-  return Object.entries(subjects).every(([name, lessons]) =>
+  // Only subjects that carry a mandatory lesson count towards advancement —
+  // subjects made up entirely of optional lessons never block a promotion.
+  const required = Object.entries(subjects).filter(([, lessons]) =>
+    lessons.some(l => l.IsMandatory)
+  );
+  if (!required.length) return false;
+
+  return required.every(([name, lessons]) =>
     isSubjectComplete(name, lessons, approvedCodes)
   );
 }
