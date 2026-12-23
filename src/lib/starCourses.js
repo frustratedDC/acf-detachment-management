@@ -6,7 +6,8 @@
  */
 export const STAR_LEVEL_COURSES = {
   '3 Star': [
-    { Code: 'JCIC', Name: 'Junior Cadet Instructor Course', IsMandatory: true },
+    // Attended during 3 Star, but not a gate on promotion into 3 Star
+    { Code: 'JCIC', Name: 'Junior Cadet Instructor Course', IsMandatory: false },
   ],
   '4 Star': [
     { Code: 'SCIC', Name: 'Senior Cadet Instructor Course', IsMandatory: false, Requires: 'JCIC' },
