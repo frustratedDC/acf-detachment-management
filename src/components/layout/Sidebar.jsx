@@ -59,6 +59,10 @@ const NAV_GROUPS = [
       { path: '/my-availability',   label: 'My Availability',   icon: CalendarCheck,  level: 1 },
       { path: '/my-qualifications', label: 'My Qualifications', icon: GraduationCap,  level: 1 },
       { path: '/my-governance',     label: 'My Governance',     icon: ShieldCheck,    level: 1 },
+      { path: '/awards',            label: 'My Awards',         icon: AwardIcon,      level: 0 },
+      { path: '/course-request',    label: 'Course Requests',   icon: BookOpen,       level: 2, cadetOnly: true },
+      { path: '/uniform-exchange',  label: 'Uniform Requests',  icon: Shirt,          level: 2, cadetOnly: true },
+      { path: '/report-issue',      label: 'Issues Log',        icon: AlertCircle,    level: 2, cadetOnly: true },
     ],
   },
 
@@ -68,6 +72,7 @@ const NAV_GROUPS = [
     icon: Star,
     separator: true,
     separatorLabel: 'DETACHMENT MANAGEMENT',
+    adultOnly: true,
     items: [
       { path: '/personnel',           label: 'Cadet Profiles',        icon: Users,         level: 4 },
       { path: '/new-joiners',         label: 'New Joiners',           icon: UserPlus,      level: 4 },
@@ -79,7 +84,7 @@ const NAV_GROUPS = [
       { path: '/uniform-exchange',    label: 'Uniform Requests',      icon: Shirt,         level: 2 },
       { path: '/course-request',      label: 'Course Requests',       icon: BookOpen,      level: 2 },
       { path: '/report-issue',        label: 'Issues Log',            icon: AlertCircle,   level: 2 },
-      { path: '/awards',              label: 'Awards',                icon: AwardIcon,     level: 0 },
+      { path: '/awards',              label: 'Awards',                icon: AwardIcon,     level: 4 },
     ],
   },
 
@@ -166,6 +171,7 @@ export default function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose
   }
 
   function isItemVisible(item) {
+    if (item.cadetOnly && isAdult) return false;
     if (!hasAccess(accessLevel, item.level)) return false;
     if (item.adultOnly && !isAdult) return false;
     // cfavOnly items are deduplicated paths shared between groups — always show if access passes
@@ -204,6 +210,7 @@ export default function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto py-1.5 px-1.5">
         {NAV_GROUPS.map(group => {
+          if (group.adultOnly && !isAdult) return null;
           const GroupIcon = group.icon;
           const visibleItems = group.items.filter(isItemVisible);
           if (visibleItems.length === 0) return null;

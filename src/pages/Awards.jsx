@@ -68,7 +68,7 @@ export default function Awards() {
   return (
     <div>
       <PageHeader
-        title="Awards"
+        title={canManage ? 'Awards' : 'My Awards'}
         description={canManage ? 'Awards achieved by cadets and adult instructors' : 'Awards awarded to you'}
         icon={AwardIcon}
         actions={canManage && (
