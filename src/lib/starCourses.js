@@ -23,3 +23,10 @@ export function coursesForLevel(starLevel) {
 export function hasCompletedCourse(cadet, code) {
   return (cadet?.CompletedCourses || []).includes(code);
 }
+
+/** Holding either of these courses makes a cadet a Cadet Instructor */
+export const INSTRUCTOR_COURSE_CODES = ['JCIC', 'SCIC'];
+
+export function holdsInstructorCourse(cadet) {
+  return (cadet?.CompletedCourses || []).some(code => INSTRUCTOR_COURSE_CODES.includes(code));
+}

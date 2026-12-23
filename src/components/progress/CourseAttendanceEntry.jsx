@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { GraduationCap, Search, Save } from 'lucide-react';
 import { toast } from 'sonner';
 import { isCadet } from '@/lib/accessLevels';
-import { COURSE_LEVELS, coursesForLevel, hasCompletedCourse } from '@/lib/starCourses';
+import { COURSE_LEVELS, coursesForLevel, hasCompletedCourse, holdsInstructorCourse } from '@/lib/starCourses';
 
 /**
  * Ticks attendance for star-level courses (JCIC, SCIC).
@@ -71,7 +71,12 @@ export default function CourseAttendanceEntry() {
             if (on) codes.add(code);
             else codes.delete(code);
           });
-          return { id: cadet.id, CompletedCourses: [...codes] };
+          const update = { id: cadet.id, CompletedCourses: [...codes] };
+          // JCIC/SCIC holders carry the Cadet Instructor role
+          if (cadet.Type === 'Cadet' && holdsInstructorCourse({ CompletedCourses: [...codes] })) {
+            update.RoleName = 'Cadet Instructor';
+          }
+          return update;
         })
         .filter(Boolean);
       return base44.entities.PersonnelManager.bulkUpdate(updates);
