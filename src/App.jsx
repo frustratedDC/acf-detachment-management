@@ -63,6 +63,7 @@ import PromotionReadiness from '@/pages/PromotionReadiness';
 import NewJoiners from '@/pages/NewJoiners';
 import Awards from '@/pages/Awards';
 import ProjectBoard from '@/pages/ProjectBoard';
+import PublicUniformRequest from '@/pages/PublicUniformRequest';
 
 const AppContent = () => {
   const { personnel, loading } = usePersonnel();
@@ -146,6 +147,11 @@ const AuthenticatedApp = () => {
         <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
       </div>
     );
+  }
+
+  // Public uniform request link — opens on its own, without the app shell
+  if (window.location.pathname.replace(/\/+$/, '') === '/uniform-request') {
+    return <PublicUniformRequest />;
   }
 
   if (authError) {

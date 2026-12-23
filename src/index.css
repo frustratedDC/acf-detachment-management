@@ -90,3 +90,35 @@
     @apply bg-background text-foreground font-sans;
   }
 }
+
+/* Printable uniform request poster */
+.poster-print-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body.printing-poster > *:not(.poster-print-area) {
+    display: none !important;
+  }
+
+  body.printing-poster .poster-print-area {
+    display: block !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.printing-poster {
+    background: #ffffff;
+  }
+
+  body.printing-poster .poster-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm;
+  }
+}
