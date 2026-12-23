@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { usePersonnel } from '@/lib/usePersonnel';
@@ -64,6 +64,13 @@ export default function Dashboard() {
   const isDC = hasAccess(level, ACCESS_LEVELS.DET_COMMANDER);
   const { status: onboardingStatus } = useOnboardingStatus(isDC);
   const setupIncomplete = isDC && onboardingStatus && !onboardingStatus.Phase4Complete;
+
+  // Live clock for the page subheading
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const { data: todaySchedule = [] } = useQuery({
     queryKey: ['schedule-today', today],
@@ -200,8 +207,8 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Welcome back, ${personnel?.Surname || 'User'}`}
-        description={`${format(new Date(), 'EEEE, d MMMM yyyy')} — ${personnel?.RoleName || ''}`}
+        title={`Welcome back, ${[personnel?.Rank, personnel?.Surname].filter(Boolean).join(' ') || 'User'}`}
+        description={`${format(now, 'EEEE, d MMMM yyyy')} — ${format(now, 'HH:mm:ss')}`}
         icon={LayoutDashboard}
       />
 
