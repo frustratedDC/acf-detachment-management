@@ -9,7 +9,7 @@ export const STAR_LEVEL_COURSES = {
     { Code: 'JCIC', Name: 'Junior Cadet Instructor Course', IsMandatory: true },
   ],
   '4 Star': [
-    { Code: 'SCIC', Name: 'Senior Cadet Instructor Course', IsMandatory: false },
+    { Code: 'SCIC', Name: 'Senior Cadet Instructor Course', IsMandatory: false, Requires: 'JCIC' },
   ],
 };
 
@@ -24,8 +24,9 @@ export function hasCompletedCourse(cadet, code) {
   return (cadet?.CompletedCourses || []).includes(code);
 }
 
-/** Holding either of these courses makes a cadet a Cadet Instructor */
+/** Holding either of these courses makes a cadet a Cadet Instructor (AccessLevel 2) */
 export const INSTRUCTOR_COURSE_CODES = ['JCIC', 'SCIC'];
+export const INSTRUCTOR_ACCESS_LEVEL = 2;
 
 export function holdsInstructorCourse(cadet) {
   return (cadet?.CompletedCourses || []).some(code => INSTRUCTOR_COURSE_CODES.includes(code));

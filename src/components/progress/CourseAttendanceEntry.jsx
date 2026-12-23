@@ -11,7 +11,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { GraduationCap, Search, Save } from 'lucide-react';
 import { toast } from 'sonner';
 import { isCadet } from '@/lib/accessLevels';
-import { COURSE_LEVELS, coursesForLevel, hasCompletedCourse, holdsInstructorCourse } from '@/lib/starCourses';
+import {
+  COURSE_LEVELS, coursesForLevel, hasCompletedCourse, holdsInstructorCourse, INSTRUCTOR_ACCESS_LEVEL,
+} from '@/lib/starCourses';
 
 /**
  * Ticks attendance for star-level courses (JCIC, SCIC).
@@ -47,13 +49,22 @@ export default function CourseAttendanceEntry() {
   const changeCount = Object.values(changes).reduce((sum, row) => sum + Object.keys(row).length, 0);
 
   function toggle(cadet, code) {
+    const desired = !isTicked(cadet, code);
     setChanges(prev => {
       const next = { ...prev };
       const row = { ...(next[cadet.PNumber] || {}) };
-      const current = hasCompletedCourse(cadet, code);
-      const desired = !(row[code] ?? current);
-      if (desired === current) delete row[code];
-      else row[code] = desired;
+
+      row[code] = desired;
+      // JCIC is the pre-requisite for SCIC
+      const course = courses.find(c => c.Code === code);
+      if (desired && course?.Requires) row[course.Requires] = true;
+      if (!desired) courses.filter(c => c.Requires === code).forEach(c => { row[c.Code] = false; });
+
+      // drop entries that already match the stored value
+      Object.keys(row).forEach(c => {
+        if (row[c] === hasCompletedCourse(cadet, c)) delete row[c];
+      });
+
       if (Object.keys(row).length === 0) delete next[cadet.PNumber];
       else next[cadet.PNumber] = row;
       return next;
@@ -72,9 +83,12 @@ export default function CourseAttendanceEntry() {
             else codes.delete(code);
           });
           const update = { id: cadet.id, CompletedCourses: [...codes] };
-          // JCIC/SCIC holders carry the Cadet Instructor role
+          // JCIC/SCIC holders carry the Cadet Instructor role and access level
           if (cadet.Type === 'Cadet' && holdsInstructorCourse({ CompletedCourses: [...codes] })) {
             update.RoleName = 'Cadet Instructor';
+            if ((cadet.AccessLevel ?? 0) < INSTRUCTOR_ACCESS_LEVEL) {
+              update.AccessLevel = INSTRUCTOR_ACCESS_LEVEL;
+            }
           }
           return update;
         })
