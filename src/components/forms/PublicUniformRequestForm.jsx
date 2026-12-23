@@ -7,8 +7,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle2, Send, ArrowRight } from 'lucide-react';
 import { SIZING_FIELDS } from '@/lib/uniformSizing';
+import { usePersonnel } from '@/lib/usePersonnel';
 
 export default function PublicUniformRequestForm() {
+  const { personnel, loading } = usePersonnel();
   const [step, setStep] = useState('identity'); // identity | indent | exchange | done
   const [pNumber, setPNumber] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -25,9 +27,18 @@ export default function PublicUniformRequestForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
+  // Signed-in cadets are identified by their own personnel record
+  const linked = !!personnel?.PNumber;
+  const identity = linked
+    ? { PNumber: personnel.PNumber, FirstName: personnel.FirstName || '', Surname: personnel.Surname || '' }
+    : { PNumber: pNumber, FirstName: firstName, Surname: surname };
+  const displayName = linked
+    ? [personnel.Rank, personnel.FirstName, personnel.Surname].filter(Boolean).join(' ')
+    : '';
+
   function chooseStep(next) {
     setError('');
-    if (!pNumber.trim() || !surname.trim()) {
+    if (!identity.PNumber.trim() || !identity.Surname.trim()) {
       setError('Enter your personnel number and surname first');
       return;
     }
@@ -51,9 +62,9 @@ export default function PublicUniformRequestForm() {
     setSubmitting(true);
     try {
       const res = await base44.functions.invoke('submitUniformRequest', {
-        PNumber: pNumber,
-        FirstName: firstName,
-        Surname: surname,
+        PNumber: identity.PNumber,
+        FirstName: identity.FirstName,
+        Surname: identity.Surname,
         RequestType: requestType,
         sizing,
         isBootOrder,
@@ -69,6 +80,14 @@ export default function PublicUniformRequestForm() {
     } finally {
       setSubmitting(false);
     }
+  }
+
+  if (loading) {
+    return (
+      <div className="bg-card border rounded-xl p-8 text-center text-sm text-muted-foreground">
+        Loading your details…
+      </div>
+    );
   }
 
   if (step === 'done') {
@@ -102,23 +121,37 @@ export default function PublicUniformRequestForm() {
     <div className="bg-card border rounded-xl p-5 space-y-4">
       {step === 'identity' ? (
         <>
-          <p className="text-sm text-muted-foreground">First, tell us who you are.</p>
-          <div>
-            <Label>Personnel Number *</Label>
-            <Input className="mt-1" placeholder="e.g. 11634778" value={pNumber} onChange={e => setPNumber(e.target.value)} />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <Label>First Name</Label>
-              <Input className="mt-1" placeholder="e.g. Alex" value={firstName} onChange={e => setFirstName(e.target.value)} />
+          {linked ? (
+            <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/40 border">
+              <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-sm font-bold text-primary">
+                {personnel.Surname?.[0] || '?'}
+              </div>
+              <div>
+                <p className="font-medium text-sm">{displayName}</p>
+                <p className="text-xs text-muted-foreground">{personnel.PNumber} · {personnel.RoleName || personnel.Type}</p>
+              </div>
             </div>
-            <div>
-              <Label>Surname *</Label>
-              <Input className="mt-1" placeholder="e.g. Smith" value={surname} onChange={e => setSurname(e.target.value)} />
-            </div>
-          </div>
+          ) : (
+            <>
+              <p className="text-sm text-muted-foreground">We couldn't find your record — tell us who you are.</p>
+              <div>
+                <Label>Personnel Number *</Label>
+                <Input className="mt-1" placeholder="e.g. 11634778" value={pNumber} onChange={e => setPNumber(e.target.value)} />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label>First Name</Label>
+                  <Input className="mt-1" placeholder="e.g. Alex" value={firstName} onChange={e => setFirstName(e.target.value)} />
+                </div>
+                <div>
+                  <Label>Surname *</Label>
+                  <Input className="mt-1" placeholder="e.g. Smith" value={surname} onChange={e => setSurname(e.target.value)} />
+                </div>
+              </div>
+            </>
+          )}
 
-          <p className="text-sm text-muted-foreground pt-1">Then choose the type of request:</p>
+          <p className="text-sm text-muted-foreground pt-1">Choose the type of request:</p>
           <div className="grid grid-cols-1 gap-3">
             <button
               type="button"

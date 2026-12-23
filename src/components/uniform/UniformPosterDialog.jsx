@@ -68,7 +68,7 @@ export default function UniformPosterDialog({ open, onClose }) {
               Print poster (A4)
             </Button>
             <p className="text-[11px] text-muted-foreground text-center">
-              The printed poster carries the QR code and link. If the link opens a login page, ask the app owner to switch app visibility to public in Settings.
+              The printed poster carries the QR code and link. Cadets sign in with their own account, then their details are filled in automatically.
             </p>
           </div>
         </DialogContent>
@@ -96,8 +96,8 @@ export default function UniformPosterDialog({ open, onClose }) {
               <div className="mt-10 w-full border-t pt-6 grid grid-cols-3 gap-4 text-left">
                 <div>
                   <p className="text-2xl font-bold text-primary">1</p>
-                  <p className="text-sm font-medium mt-1">Enter your details</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">Personnel number and surname.</p>
+                  <p className="text-sm font-medium mt-1">Sign in</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Use your cadet account.</p>
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-primary">2</p>
@@ -113,7 +113,7 @@ export default function UniformPosterDialog({ open, onClose }) {
             </div>
 
             <p className="mt-8 text-[11px] text-center text-muted-foreground">
-              No app login needed · Takes about 2 minutes
+              Sign in with your cadet account · Takes about 2 minutes
             </p>
           </div>
         </div>,

@@ -149,11 +149,6 @@ const AuthenticatedApp = () => {
     );
   }
 
-  // Public uniform request link — opens on its own, without the app shell
-  if (window.location.pathname.replace(/\/+$/, '') === '/uniform-request') {
-    return <PublicUniformRequest />;
-  }
-
   if (authError) {
     if (authError.type === 'user_not_registered') {
       return <UserNotRegisteredError />;
@@ -161,6 +156,15 @@ const AuthenticatedApp = () => {
       navigateToLogin();
       return null;
     }
+  }
+
+  // Uniform request link — opens on its own, for signed-in cadets
+  if (window.location.pathname.replace(/\/+$/, '') === '/uniform-request') {
+    return (
+      <PersonnelProvider>
+        <PublicUniformRequest />
+      </PersonnelProvider>
+    );
   }
 
   return (
