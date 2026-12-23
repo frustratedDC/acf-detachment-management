@@ -3,8 +3,9 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Dumbbell, ArrowRight, History } from 'lucide-react';
+import { Dumbbell, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import EarningGuideDialog from '@/components/dashboard/EarningGuideDialog';
 
 /** SVG ring showing progress of currentPoints toward a target */
 function ProgressRing({ points, target, size = 88 }) {
@@ -42,9 +43,6 @@ export default function KADashboardWidget({ personnel }) {
     enabled: !!pnum,
   });
 
-  // Lifetime total — all records ever
-  const lifetimePoints = allEntries.reduce((s, e) => s + (e.Points || 0), 0);
-
   // Current level — only entries on/after PromotionDate
   const currentLevelPoints = allEntries
     .filter(e => !promotionDate || (e.Date && e.Date >= promotionDate))
@@ -62,11 +60,14 @@ export default function KADashboardWidget({ personnel }) {
             <Dumbbell className="w-4 h-4 text-primary" />
             Keeping Active
           </CardTitle>
-          <Link to="/my-logbooks?tab=ka">
-            <Button variant="ghost" size="sm" className="h-7 text-xs gap-1">
-              Logbook <ArrowRight className="w-3 h-3" />
-            </Button>
-          </Link>
+          <div className="flex items-center gap-1">
+            <EarningGuideDialog type="KA" />
+            <Link to="/my-logbooks?tab=ka">
+              <Button variant="ghost" size="sm" className="h-7 text-xs gap-1">
+                Logbook <ArrowRight className="w-3 h-3" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </CardHeader>
       <CardContent>
@@ -100,18 +101,11 @@ export default function KADashboardWidget({ personnel }) {
               </div>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground">Lifetime Total</p>
-                <p className="text-xl font-bold text-foreground">{lifetimePoints} <span className="text-xs font-normal text-muted-foreground">pts</span></p>
-              </div>
-              <Link to="/my-logbooks?tab=ka">
-                <Button variant="outline" size="sm" className="h-7 text-xs gap-1">
-                  <History className="w-3 h-3" />
-                  History
-                </Button>
-              </Link>
-            </div>
+            <p className="text-xs text-muted-foreground">
+              {currentLevelPoints >= target
+                ? 'Target met — well done.'
+                : `Need ${target - currentLevelPoints} more pts to reach the ${starLevel} target.`}
+            </p>
           </div>
         </div>
       </CardContent>

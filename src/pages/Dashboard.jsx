@@ -16,6 +16,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import MyInspections from '@/components/dashboard/MyInspections';
 import KADashboardWidget from '@/components/dashboard/KADashboardWidget';
+import EarningGuideDialog from '@/components/dashboard/EarningGuideDialog';
 import MyToDoWidget from '@/components/dashboard/MyToDoWidget';
 import SetupCommandCenter from '@/components/onboarding/SetupCommandCenter';
 import { useOnboardingStatus } from '@/lib/useOnboarding';
@@ -302,11 +303,14 @@ export default function Dashboard() {
                     <HeartHandshake className="w-4 h-4 text-primary" />
                     Community Engagement
                   </CardTitle>
-                  <Link to="/my-logbooks?tab=ce">
-                    <Button variant="ghost" size="sm" className="h-7 text-xs gap-1">
-                      Logbook <ArrowRight className="w-3 h-3" />
-                    </Button>
-                  </Link>
+                  <div className="flex items-center gap-1">
+                    <EarningGuideDialog type="CE" />
+                    <Link to="/my-logbooks?tab=ce">
+                      <Button variant="ghost" size="sm" className="h-7 text-xs gap-1">
+                        Logbook <ArrowRight className="w-3 h-3" />
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent>
