@@ -106,6 +106,13 @@
       "type": "string",
       "description": "Tenant identifier scoping this record to a specific detachment"
     },
+    "CompletedCourses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Course codes attended (e.g. JCIC, SCIC). Star-level courses are attended externally and are not syllabus lessons; attendance is ticked by an instructor from Bulk Progress Entry."
+    },
     "HeadCircumference": {
       "type": "string",
       "description": "Head circumference in cm"

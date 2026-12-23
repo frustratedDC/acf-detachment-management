@@ -1,0 +1,25 @@
+/**
+ * Star-level courses.
+ * Courses a cadet attends externally — they have no syllabus lessons.
+ * Attendance is recorded on PersonnelManager.CompletedCourses (array of course codes)
+ * and ticked by an instructor from Bulk Progress Entry.
+ */
+export const STAR_LEVEL_COURSES = {
+  '3 Star': [
+    { Code: 'JCIC', Name: 'Junior Cadet Instructor Course', IsMandatory: true },
+  ],
+  '4 Star': [
+    { Code: 'SCIC', Name: 'Senior Cadet Instructor Course', IsMandatory: false },
+  ],
+};
+
+/** Star levels that carry courses */
+export const COURSE_LEVELS = Object.keys(STAR_LEVEL_COURSES);
+
+export function coursesForLevel(starLevel) {
+  return STAR_LEVEL_COURSES[starLevel] || [];
+}
+
+export function hasCompletedCourse(cadet, code) {
+  return (cadet?.CompletedCourses || []).includes(code);
+}
